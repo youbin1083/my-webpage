@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수준별 독해 도우미</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--sub:#6b7280;--pri:#4f6df5;--priS:#e8ecff;--hl:#fff1b8;--ok:#1f9d55;--okS:#e3f6ea;--no:#d64545;--noS:#fde8e8;--bd:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1d2029;--tx:#eceef4;--sub:#9aa1b2;--pri:#8ba0ff;--priS:#2a3050;--hl:#5a4a10;--ok:#4cc783;--okS:#173324;--no:#ff7b7b;--noS:#3a1f1f;--bd:#2d3140}}
+:root[data-theme="dark"]{--bg:#14161c;--card:#1d2029;--tx:#eceef4;--sub:#9aa1b2;--pri:#8ba0ff;--priS:#2a3050;--hl:#5a4a10;--ok:#4cc783;--okS:#173324;--no:#ff7b7b;--noS:#3a1f1f;--bd:#2d3140}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.sub{color:var(--sub);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:1.1rem;margin:0 0 10px}
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--bd);border-radius:10px;padding:12px;font:inherit;background:var(--bg);color:var(--tx)}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lv{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.lv[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--priS);color:var(--pri)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msg{margin-top:10px;color:var(--no);font-size:.92rem}
+#out{display:none}
+#out .card{font-size:calc(1rem*var(--fs,1))}
+.passage{font-size:1.08em;white-space:pre-wrap;word-break:keep-all}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:.9rem}
+.tools .btn{padding:7px 12px;font-size:.9rem}
+.tools select{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:6px 8px;font:inherit;font-size:.9rem}
+.tools .sp{flex:1}
+.fsv{min-width:3.2em;text-align:center;color:var(--sub)}
+.tip{background:var(--hl);border-radius:4px;padding:0 2px;cursor:help;border-bottom:2px dotted var(--pri)}
+#tt{position:fixed;z-index:20;max-width:260px;background:var(--tx);color:var(--bg);padding:8px 11px;border-radius:8px;font-size:.88rem;line-height:1.5;display:none;pointer-events:none}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}
+dt{font-weight:700;color:var(--pri)}dd{margin:0}
+.q{padding:12px 0;border-top:1px solid var(--bd)}.q:first-of-type{border-top:0}
+.qt{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.opt.ok{background:var(--okS);border-color:var(--ok)}.opt.no{background:var(--noS);border-color:var(--no)}
+.bi{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit;min-width:0;flex:1}
+.fb{margin-top:8px;font-size:.92rem}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.score{font-weight:700;margin-top:10px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media print{body{background:#fff;color:#000}.noprint{display:none!important}.card{border:0;padding:0}.tip{background:#eee}#quizCard{page-break-before:always}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📖 수준별 독해 도우미</h1>
+  <p class="sub">글을 붙여 넣고 읽기 수준을 고르면, 알맞은 난이도로 바꿔 주고 단어장과 퀴즈까지 만들어 줘요.</p>
+
+  <div class="card noprint">
+    <h2>1. 원문 입력</h2>
+    <textarea id="src" placeholder="뉴스 기사, 설명문, 문학 지문 등을 붙여 넣으세요."></textarea>
+    <h2 style="margin-top:12px">2. 읽기 수준 선택</h2>
+    <div class="levels" id="levels"></div>
+    <div class="row">
+      <button class="btn" id="go">지문 변환하기</button>
+      <span style="color:var(--sub);font-size:.88rem" id="cnt">0자</span>
+    </div>
+    <div class="msg" id="err"></div>
+  </div>
+
+  <div id="out">
+    <div class="card">
+      <h2 id="ptitle">변환된 지문</h2>
+      <div class="tools noprint">
+        <button class="btn g" id="play">🔊 읽어주기</button>
+        <button class="btn g" id="stop" disabled>■ 정지</button>
+        <select id="rate" aria-label="읽기 속도"><option value="0.7">느리게</option><option value="1" selected>보통</option><option value="1.25">빠르게</option></select>
+        <span class="sp"></span>
+        <button class="btn g" id="fsm" aria-label="글씨 작게">가-</button>
+        <span class="fsv" id="fsv">100%</span>
+        <button class="btn g" id="fsp" aria-label="글씨 크게">가+</button>
+      </div>
+      <div class="passage" id="passage"></div>
+      <p class="sub noprint" style="margin:10px 0 0;font-size:.85rem">노란 단어에 마우스를 올리거나 터치하면 뜻이 나와요.</p>
+    </div>
+    <div class="card">
+      <h2>📝 오늘의 단어장</h2>
+      <dl id="vocab"></dl>
+    </div>
+    <div class="card" id="quizCard">
+      <h2>✅ 이해도 확인 퀴즈</h2>
+      <div id="quiz"></div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="row noprint">
+      <button class="btn g" id="copy">지문·단어장 복사</button>
+      <button class="btn g" id="print">인쇄 / PDF 저장</button>
+    </div>
+    <div class="msg" id="err2" style="color:var(--sub)"></div>
+  </div>
+</div>
+<div id="tt"></div>
+
+<script>
+const LEVELS=[
+ ["초등 1~2학년","초등학교 1~2학년: 아주 짧고 쉬운 문장, 일상 낱말 위주, 한 문장에 한 가지 내용"],
+ ["초등 3~4학년","초등학교 3~4학년: 짧은 문장, 쉬운 낱말, 필요한 어려운 낱말은 풀어서 설명"],
+ ["초등 5~6학년","초등학교 5~6학년: 문장 2~3개 단위의 문단, 교과 기초 어휘 사용"],
+ ["중학교","중학생 수준: 교과 어휘와 다소 긴 문장 사용 가능, 논리 연결 분명하게"],
+ ["고등학교","고등학생 수준: 추상적 개념과 한자어, 복문 사용 가능"]
+];
+let lvl=2, data=null, correct=0, answered=0;
+const $=id=>document.getElementById(id);
+const lv=$("levels");
+LEVELS.forEach((l,i)=>{const b=document.createElement("button");b.className="lv";b.textContent=l[0];b.setAttribute("aria-pressed",i===lvl);b.onclick=()=>{lvl=i;[...lv.children].forEach((c,j)=>c.setAttribute("aria-pressed",j===i))};lv.appendChild(b)});
+$("src").addEventListener("input",e=>$("cnt").textContent=e.target.value.length+"자");
+
+$("go").onclick=async()=>{
+  const text=$("src").value.trim(); $("err").textContent="";
+  if(text.length<20){$("err").textContent="원문을 20자 이상 입력해 주세요.";return}
+  if(text.length>6000){$("err").textContent="원문은 6,000자 이하로 입력해 주세요.";return}
+  const btn=$("go"); btn.disabled=true; btn.innerHTML='<span class="spin"></span>변환 중...';
+  try{
+    const sample=await claude.use("sample");
+    if(!sample){$("err").textContent="AI 기능을 사용할 수 없는 환경이에요.";return}
+    const prompt=`너는 초·중등 읽기 지도를 돕는 교사 보조 AI야. 아래 [원문]을 "${LEVELS[lvl][1]}"에 맞게 다시 써 줘.
+규칙:
+- 원문의 핵심 의미와 사실은 바꾸지 말고, 문장 길이·어휘·설명 방식을 해당 수준에 맞춰.
+- 변환 지문 안에서 그 수준 학생에게 어렵거나 중요한 낱말 4~8개를 [[낱말]] 형태로 표시해(같은 낱말은 처음 한 번만).
+- vocab에는 표시한 낱말 각각의 뜻풀이를 해당 수준 학생이 이해할 말로 써. word는 [[ ]] 안 글자와 완전히 같아야 해.
+- 퀴즈는 정확히 3문항: 1) 중심 생각 찾기(mc) 2) 내용 확인(mc) 3) 빈칸 채우기(blank, question 안에 ____ 포함, answer는 변환 지문에 나온 낱말 하나).
+- mc는 options 3~4개와 정답 번호 answer(0부터 시작)를 줘. 모든 문항에 짧은 explanation을 줘.
+- 문장은 그 학년이 읽는 말투로 쓰고, 문단 구분은 빈 줄로 해.
+반드시 아래 JSON만 출력해:
+{"title":"짧은 제목","text":"변환 지문","vocab":[{"word":"","meaning":""}],"quiz":[{"type":"mc","question":"","options":["",""],"answer":0,"explanation":""},{"type":"mc","question":"","options":["",""],"answer":0,"explanation":""},{"type":"blank","question":"","answer":"","explanation":""}]}
+[원문]
+${text}`;
+    const r=await sample.json(prompt,{modelTier:"default",cache:false});
+    if(!r||!r.text||!Array.isArray(r.vocab)||!Array.isArray(r.quiz))throw new Error("bad");
+    data=r; render();
+  }catch(e){
+    const c=e&&e.code;
+    $("err").textContent=c==="not_granted"?"AI 사용 권한이 필요해요. 허용 후 다시 시도해 주세요.":c==="rate_limited"?"요청이 많아요. 잠시 후 다시 시도해 주세요.":"변환에 실패했어요. 다시 시도해 주세요.";
+  }finally{btn.disabled=false;btn.textContent="지문 변환하기"}
+};
+
+function render(){
+  stopSpeech();$("out").style.display="block";
+  $("ptitle").textContent=(data.title||"변환된 지문")+" · "+LEVELS[lvl][0];
+  const map={};data.vocab.forEach(v=>map[v.word]=v.meaning);
+  const p=$("passage");p.textContent="";
+  data.text.split(/(\[\[.+?\]\])/g).forEach(part=>{
+    const m=part.match(/^\[\[(.+?)\]\]$/);
+    if(!m){p.appendChild(document.createTextNode(part));return}
+    const s=document.createElement("span");s.className="tip";s.textContent=m[1];s.tabIndex=0;
+    const meaning=map[m[1]]||"";
+    if(meaning){s.addEventListener("mouseenter",()=>showTip(s,meaning));s.addEventListener("mouseleave",hideTip);s.addEventListener("focus",()=>showTip(s,meaning));s.addEventListener("blur",hideTip);
+      s.addEventListener("click",e=>{e.stopPropagation();showTip(s,meaning)})}
+    p.appendChild(s);
+  });
+  const d=$("vocab");d.textContent="";
+  data.vocab.forEach(v=>{const a=document.createElement("dt");a.textContent=v.word;const b=document.createElement("dd");b.textContent=v.meaning;d.append(a,b)});
+  correct=0;answered=0;$("score").textContent="";
+  const q=$("quiz");q.textContent="";
+  data.quiz.slice(0,3).forEach((it,i)=>q.appendChild(buildQ(it,i)));
+  $("out").scrollIntoView({behavior:"smooth"});
+}
+function buildQ(it,i){
+  const w=document.createElement("div");w.className="q";
+  const t=document.createElement("div");t.className="qt";t.textContent=(i+1)+". "+it.question;w.appendChild(t);
+  const fb=document.createElement("div");fb.className="fb";
+  const done=(ok)=>{fb.className="fb "+(ok?"ok":"no");fb.textContent=(ok?"정답이에요! ":"아쉬워요. ")+(it.explanation||"");answered++;if(ok)correct++;
+    if(answered>=Math.min(3,data.quiz.length))$("score").textContent="결과: "+correct+" / "+answered+"문항 정답"};
+  if(it.type==="blank"){
+    const r=document.createElement("div");r.className="row";
+    const inp=document.createElement("input");inp.className="bi";inp.placeholder="정답 입력";
+    const b=document.createElement("button");b.className="btn g";b.textContent="확인";
+    b.onclick=()=>{const v=inp.value.trim();if(!v)return;const ok=v.replace(/\s/g,"")===String(it.answer).replace(/\s/g,"");inp.disabled=b.disabled=true;if(!ok)fb.dataset.a=it.answer;done(ok);if(!ok)fb.textContent+=" (정답: "+it.answer+")"};
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")b.click()});
+    r.append(inp,b);w.appendChild(r);
+  }else{
+    const o=document.createElement("div");o.className="opts";
+    const btns=(it.options||[]).map((x,j)=>{const b=document.createElement("button");b.className="opt";b.textContent=x;
+      b.onclick=()=>{btns.forEach((c,k)=>{c.disabled=true;if(k===it.answer)c.classList.add("ok")});if(j!==it.answer)b.classList.add("no");done(j===it.answer)};o.appendChild(b);return b});
+    w.appendChild(o);
+  }
+  w.appendChild(fb);return w;
+}
+const tt=$("tt");
+function showTip(el,t){tt.textContent=t;tt.style.display="block";const r=el.getBoundingClientRect();
+  let x=Math.min(Math.max(8,r.left),window.innerWidth-tt.offsetWidth-8);let y=r.top-tt.offsetHeight-8;if(y<8)y=r.bottom+8;
+  tt.style.left=x+"px";tt.style.top=y+"px"}
+function hideTip(){tt.style.display="none"}
+document.addEventListener("click",hideTip);window.addEventListener("scroll",hideTip,{passive:true});
+
+/* 글씨 크기 */
+let fs=1;try{fs=parseFloat(localStorage.getItem("rl_fs"))||1}catch(e){}
+function applyFs(){fs=Math.min(2,Math.max(.8,Math.round(fs*100)/100));$("out").style.setProperty("--fs",fs);$("fsv").textContent=Math.round(fs*100)+"%";try{localStorage.setItem("rl_fs",fs)}catch(e){}}
+$("fsm").onclick=()=>{fs-=.1;applyFs()};
+$("fsp").onclick=()=>{fs+=.1;applyFs()};
+$("fsv").onclick=()=>{fs=1;applyFs()};
+applyFs();
+
+/* 읽어주기 */
+const synth=window.speechSynthesis;
+const spk={q:[],i:0,on:false,paused:false,id:0};
+function chunks(t){return t.replace(/\[\[(.+?)\]\]/g,"$1").split(/(?<=[.!?…])\s+|\n+/).map(s=>s.trim()).filter(Boolean)}
+function setPlay(s){$("play").textContent=s==="play"?"⏸ 일시정지":s==="pause"?"▶ 이어 읽기":"🔊 읽어주기";$("stop").disabled=s==="idle"}
+function stopSpeech(){if(!synth)return;spk.on=false;spk.paused=false;spk.id++;synth.cancel();setPlay("idle")}
+function speakNext(id){
+  if(!spk.on||id!==spk.id)return;
+  if(spk.i>=spk.q.length){spk.on=false;setPlay("idle");return}
+  const u=new SpeechSynthesisUtterance(spk.q[spk.i]);u.lang="ko-KR";u.rate=parseFloat($("rate").value)||1;
+  const next=()=>{if(id===spk.id){spk.i++;speakNext(id)}};
+  u.onend=next;u.onerror=next;synth.speak(u);
+}
+$("play").onclick=()=>{
+  if(!synth){$("err2").textContent="이 브라우저는 읽어주기를 지원하지 않아요.";return}
+  if(spk.on&&!spk.paused){synth.pause();spk.paused=true;setPlay("pause");return}
+  if(spk.on&&spk.paused){synth.resume();spk.paused=false;setPlay("play");return}
+  if(!data)return;
+  stopSpeech();spk.q=chunks(data.text);spk.i=0;spk.on=true;spk.id++;setPlay("play");speakNext(spk.id);
+};
+$("stop").onclick=stopSpeech;
+window.addEventListener("pagehide",stopSpeech);
+
+function plain(){
+  const t=data.text.replace(/\[\[(.+?)\]\]/g,"$1");
+  return (data.title||"")+" ("+LEVELS[lvl][0]+")\n\n"+t+"\n\n[오늘의 단어장]\n"+data.vocab.map(v=>"- "+v.word+": "+v.meaning).join("\n");
+}
+$("copy").onclick=async()=>{
+  const s=plain();let ok=false;
+  try{await navigator.clipboard.writeText(s);ok=true}catch(e){
+    try{const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(_){}
+  }
+  $("err2").textContent=ok?"복사했어요!":"복사에 실패했어요. 글을 직접 선택해 복사해 주세요.";
+};
+$("print").onclick=()=>{try{window.print()}catch(e){$("err2").textContent="이 환경에서는 인쇄가 막혀 있어요. 복사 후 문서에 붙여 넣어 주세요."}};
+</script>
+</body>
+</html>
