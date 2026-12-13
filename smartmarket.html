@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 반 스마트 장보기 미션</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f3fb;--card:#ffffff;--ink:#1f2a44;--sub:#5b6785;--line:#cfe0ee;--sun:#ffcf3f;--sunink:#3a2c00;--tag:#e8402f;--mint:#17946b;--mintbg:#dff6ec;--warnbg:#ffe3df;--paper:#fffdf4;--btn:#1f2a44;--btnink:#fff;
+--hd:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--bd:'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2c;--card:#1a2742;--ink:#eef3ff;--sub:#a3b1d1;--line:#2c3c5f;--sunink:#3a2c00;--tag:#ff7366;--mint:#4fd6a6;--mintbg:#14392f;--warnbg:#4a2220;--paper:#222c44;--btn:#ffcf3f;--btnink:#3a2c00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a2c;--card:#1a2742;--ink:#eef3ff;--sub:#a3b1d1;--line:#2c3c5f;--tag:#ff7366;--mint:#4fd6a6;--mintbg:#14392f;--warnbg:#4a2220;--paper:#222c44;--btn:#ffcf3f;--btnink:#3a2c00;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bd);line-height:1.55;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--hd);font-weight:400;margin:0;line-height:1.25}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top h1{font-size:clamp(1.3rem,4.5vw,1.9rem);flex:1}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink)}
+.ghost:hover{border-color:var(--ink)}
+.hero{background:var(--sun);color:var(--sunink);border-radius:24px;padding:22px 20px;margin-bottom:18px}
+.hero h2{font-size:clamp(1.5rem,6vw,2.4rem)}
+.hero p{margin:6px 0 0}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mcard{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:6px 6px 0 var(--ink);transition:transform .12s}
+.mcard:hover{transform:translate(-2px,-2px)}
+.mcard .em{font-size:3rem;line-height:1}
+.mcard h3{font-size:1.5rem}
+.price{display:inline-block;background:var(--tag);color:#fff;border-radius:8px 8px 8px 0;padding:2px 12px;font-family:var(--hd);font-size:1.2rem;width:fit-content}
+.mcard small{color:var(--sub)}
+.stats{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin-bottom:14px}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.srow div span{display:block;font-size:.78rem;color:var(--sub)}
+.srow div b{font-family:var(--hd);font-weight:400;font-size:clamp(1rem,3.8vw,1.4rem);white-space:nowrap}
+.srow .rem.over b{color:var(--tag)}
+.bar{height:12px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .2s}
+.bar.over i{background:var(--tag)}
+.warn{background:var(--warnbg);border:2px solid var(--tag);color:var(--ink);border-radius:12px;padding:8px 12px;margin-top:8px;font-weight:700}
+.layout{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:900px){.layout{grid-template-columns:1fr 320px;align-items:start}.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 110px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.item.in{border-color:var(--mint);background:var(--mintbg)}
+.item .em{font-size:2.6rem;line-height:1.1}
+.item .nm{font-weight:700}
+.ctl{display:flex;align-items:center;gap:8px;min-height:44px}
+.ctl button,.add{min-height:44px}
+.step{width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--btnink);font-size:1.4rem;font-weight:700}
+.step:disabled{opacity:.35;cursor:not-allowed}
+.ctl .q{min-width:28px;font-family:var(--hd);font-size:1.4rem}
+.add{background:var(--sun);color:var(--sunink);border-radius:999px;padding:0 18px;font-weight:700}
+.del{font-size:.8rem;color:var(--sub);background:none;text-decoration:underline;min-height:28px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+.panel h3{font-size:1.25rem;margin-bottom:8px}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.empty{color:var(--sub);margin:4px 0}
+.cta{width:100%;margin-top:12px;min-height:52px;border-radius:14px;background:var(--btn);color:var(--btnink);font-family:var(--hd);font-size:1.25rem}
+.cta:disabled{opacity:.35;cursor:not-allowed}
+.hint{font-size:.85rem;color:var(--sub);margin:6px 0 0}
+.receipt{background:var(--paper);border:2px dashed var(--sub);border-radius:6px;padding:20px 18px;max-width:560px;margin:0 auto 16px;font-variant-numeric:tabular-nums}
+.receipt h2{text-align:center;font-size:1.6rem}
+.receipt .mn{text-align:center;color:var(--sub);margin:2px 0 10px}
+.receipt table{width:100%;border-collapse:collapse}
+.receipt td,.receipt th{padding:5px 2px;text-align:left}
+.receipt td:nth-child(n+2),.receipt th:nth-child(n+2){text-align:right}
+.receipt thead th{border-bottom:2px solid var(--ink);font-size:.85rem;color:var(--sub)}
+.receipt .sum td{border-top:2px solid var(--ink);font-weight:700}
+.receipt .left td{color:var(--mint);font-weight:700;font-size:1.1rem}
+.rwrap{max-width:560px;margin:0 auto}
+.rwrap label{display:block;font-family:var(--hd);font-size:1.2rem;margin:12px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px}
+textarea{min-height:140px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{background:var(--mintbg);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:.85rem}
+.count{text-align:right;font-size:.8rem;color:var(--sub)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px}
+.acts button{min-height:48px;border-radius:12px;background:var(--btn);color:var(--btnink);font-weight:700}
+.acts .alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.toast{text-align:center;color:var(--mint);font-weight:700;min-height:1.6em;margin-top:8px}
+#printReason{display:none}
+@media print{
+:root{--bg:#fff;--card:#fff;--ink:#000;--sub:#444;--line:#999;--paper:#fff;--mint:#000;color-scheme:light}
+body::before,.noprint{display:none!important}
+body{background:#fff}
+.receipt{border:1px solid #000}
+.rwrap textarea,.rwrap .chips,.rwrap .count{display:none}
+#printReason{display:block;border:1px solid #000;border-radius:8px;padding:10px;white-space:pre-wrap;min-height:80px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const MISSIONS=[
+{id:'curry',em:'🍛',name:'카레 만들기',budget:15000,desc:'우리 반 모두가 먹을 카레! 꼭 필요한 재료를 골라 보세요.',items:[['🥔','감자',1500],['🥕','당근',1000],['🧅','양파',800],['🍛','카레 가루',2500],['🍗','닭고기',4500],['🥩','소고기',6000],['🍚','쌀 1kg',3500],['🥚','달걀',3000],['🥛','우유',2000],['🍎','사과',2500],['🍫','초콜릿',1800],['🥤','탄산음료',2000]]},
+{id:'camp',em:'⛺',name:'여름캠핑 준비하기',budget:30000,desc:'별이 쏟아지는 밤! 안전하고 즐거운 캠핑 준비물을 골라 보세요.',items:[['🧺','돗자리',5000],['🔦','손전등',4000],['🔥','숯',6000],['🥩','구이용 고기',9000],['🌭','소시지',4000],['🍡','마시멜로',2500],['💧','생수 6병',3000],['🧴','벌레 퇴치제',5000],['🧻','물티슈',2000],['🍉','수박',8000],['🧊','얼음 팩',3000],['🍿','과자',2000]]},
+{id:'party',em:'🎂',name:'친구 생일파티 준비하기',budget:55000,desc:'친구가 깜짝 놀랄 생일파티! 모두가 즐거운 파티를 꾸며 보세요.',items:[['🎂','생일 케이크',18000],['🎈','풍선',3500],['🎉','고깔모자 세트',4000],['🍕','피자',20000],['🍗','치킨',19000],['🥤','음료수',2500],['🍪','과자',2000],['🎁','선물',10000],['🕯️','초',2000],['🍇','과일 접시',8000],['🧁','컵케이크',1500],['🍽️','일회용 접시',3000]]}];
+const S={m:null,cart:{},reason:'',who:''};
+const $=s=>document.querySelector(s),app=$('#app');
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const total=()=>Object.entries(S.cart).reduce((s,[i,q])=>s+S.m.items[i][2]*q,0);
+const count=()=>Object.values(S.cart).reduce((s,q)=>s+q,0);
+const kinds=()=>Object.keys(S.cart).length;
+
+function home(){
+S.m=null;S.cart={};S.reason='';S.who='';
+app.innerHTML=`<div class="top"><h1>🛒 우리 반 스마트 장보기 미션</h1></div>
+<div class="hero"><h2>어떤 미션에 도전할까요?</h2><p>정해진 예산 안에서 꼭 필요한 물건을 골라 장바구니를 채워 보세요.</p></div>
+<div class="missions">${MISSIONS.map(m=>`<button class="mcard" data-a="pick" data-id="${m.id}"><span class="em">${m.em}</span><h3>${m.name}</h3><span class="price">예산 ${won(m.budget)}</span><small>${m.desc}</small></button>`).join('')}</div>`;
+window.scrollTo(0,0);}
+
+function shop(){
+const m=S.m,t=total(),left=m.budget-t,over=left<0,pct=Math.min(100,t/m.budget*100);
+const rows=Object.entries(S.cart).map(([i,q])=>{const it=m.items[i];return `<li><span>${it[0]} ${it[1]} × ${q}</span><b>${won(it[2]*q)}</b></li>`}).join('');
+const ok=!over&&count()>0;
+app.innerHTML=`<div class="top"><button class="ghost" data-a="home">← 미션 다시 고르기</button><h1>${m.em} ${m.name}</h1></div>
+<div class="stats"><div class="srow"><div><span>예산</span><b>${won(m.budget)}</b></div><div><span>사용 금액</span><b>${won(t)}</b></div><div class="rem ${over?'over':''}"><span>남은 잔액</span><b>${won(left)}</b></div><div><span>총 수량</span><b>${count()}개</b></div></div>
+<div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div>
+${over?`<div class="warn" role="alert">⚠️ 예산을 ${won(-left)} 넘었어요! 수량을 줄이거나 물건을 빼 주세요.</div>`:''}</div>
+<div class="layout"><div class="grid">${m.items.map((it,i)=>{const q=S.cart[i]||0;return `<div class="item ${q?'in':''}"><span class="em">${it[0]}</span><span class="nm">${it[1]}</span><span class="price">${won(it[2])}</span>${q?`<div class="ctl"><button class="step" data-a="dec" data-i="${i}" aria-label="${it[1]} 하나 빼기">−</button><span class="q" aria-live="polite">${q}</span><button class="step" data-a="inc" data-i="${i}" aria-label="${it[1]} 하나 더하기">+</button></div><button class="del" data-a="del" data-i="${i}">담은 것 취소</button>`:`<button class="add" data-a="inc" data-i="${i}">🛒 담기</button>`}</div>`}).join('')}</div>
+<aside class="side"><div class="panel"><h3>🧺 내 장바구니 (${kinds()}종류)</h3>${rows?`<ul class="cl">${rows}</ul>`:'<p class="empty">아직 비어 있어요. 물건을 담아 보세요.</p>'}
+<button class="cta" data-a="submit" ${ok?'':'disabled'}>제출하기</button>
+<p class="hint">${over?'예산 안으로 줄이면 제출할 수 있어요.':count()?'':'물건을 1개 이상 담아야 제출할 수 있어요.'}</p>
+${count()?'<button class="del" data-a="clear">장바구니 모두 비우기</button>':''}</div></aside></div>`;}
+
+function receiptText(){
+const m=S.m,t=total();
+const L=[`🛒 스마트 장보기 영수증`,S.who?`이름: ${S.who}`:'',`미션: ${m.name}`,'',...Object.entries(S.cart).map(([i,q])=>{const it=m.items[i];return `${it[0]} ${it[1]} ${won(it[2])} × ${q}개 = ${won(it[2]*q)}`}),'',`총 수량: ${count()}개`,`예산: ${won(m.budget)}`,`사용 금액: ${won(t)}`,`남은 잔액: ${won(m.budget-t)}`,'',`[구매 이유]`,S.reason.trim()||'(아직 작성하지 않았어요)'];
+return L.filter((x,i)=>x!==''||i>0).join('\n');}
+
+function result(){
+const m=S.m,t=total();
+app.innerHTML=`<div class="top noprint"><button class="ghost" data-a="back">← 장바구니로 돌아가기</button></div>
+<div class="receipt"><h2>🧾 구매 영수증</h2><p class="mn">${m.em} ${m.name}</p>
+<table><thead><tr><th>품목</th><th>수량</th><th>금액</th></tr></thead><tbody>${Object.entries(S.cart).map(([i,q])=>{const it=m.items[i];return `<tr><td>${it[0]} ${it[1]}</td><td>${q}개</td><td>${won(it[2]*q)}</td></tr>`}).join('')}</tbody>
+<tfoot><tr class="sum"><td>합계</td><td>${count()}개</td><td>${won(t)}</td></tr><tr><td colspan="2">예산</td><td>${won(m.budget)}</td></tr><tr class="left"><td colspan="2">남은 잔액</td><td>${won(m.budget-t)}</td></tr></tfoot></table></div>
+<div class="rwrap"><label for="who">이름 (선택)</label><input type="text" id="who" maxlength="20" placeholder="이름을 적어 보세요">
+<label for="why">이 물건들을 선택한 이유를 작성해 주세요</label>
+<div class="chips noprint"><span class="chip">꼭 필요한 물건은 무엇인가요?</span><span class="chip">더 싼 대신 고를 수 있는 것은?</span><span class="chip">남은 돈은 어떻게 쓸까요?</span></div>
+<textarea id="why" maxlength="600" placeholder="예) 카레에는 감자와 당근이 꼭 필요해서 먼저 골랐어요. 그다음 ..."></textarea>
+<div class="count">${'<span id="cnt">0</span>'} / 600자</div><div id="printReason"></div>
+<div class="acts noprint"><button data-a="copy">📋 결과 복사하기</button><button data-a="print">🖨️ 인쇄 / PDF 저장</button><button class="alt" data-a="home">🏠 처음으로</button></div>
+<div class="toast noprint" id="toast" role="status"></div></div>`;
+const w=$('#why'),n=$('#who');w.value=S.reason;n.value=S.who;$('#cnt').textContent=w.value.length;
+const sync=()=>{S.reason=w.value;S.who=n.value;$('#cnt').textContent=w.value.length;$('#printReason').textContent='이름: '+(S.who||'')+'\n\n[구매 이유]\n'+S.reason};
+w.addEventListener('input',sync);n.addEventListener('input',sync);sync();window.scrollTo(0,0);}
+
+function toast(t){const e=$('#toast');if(e)e.textContent=t}
+async function copyText(){
+const txt=receiptText();
+try{await navigator.clipboard.writeText(txt);toast('복사했어요! 원하는 곳에 붙여 넣어 보세요.');return}catch(e){}
+try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast(ok?'복사했어요! 원하는 곳에 붙여 넣어 보세요.':'복사가 안 돼요. 화면을 캡처해 저장해 주세요.')}catch(e){toast('복사가 안 돼요. 화면을 캡처해 저장해 주세요.')}}
+
+app.addEventListener('click',e=>{
+const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+const a=b.dataset.a,i=b.dataset.i;
+if(a==='pick'){S.m=MISSIONS.find(x=>x.id===b.dataset.id);S.cart={};shop();window.scrollTo(0,0)}
+else if(a==='home')home();
+else if(a==='inc'){S.cart[i]=Math.min(99,(S.cart[i]||0)+1);shop()}
+else if(a==='dec'){S.cart[i]=(S.cart[i]||0)-1;if(S.cart[i]<=0)delete S.cart[i];shop()}
+else if(a==='del'){delete S.cart[i];shop()}
+else if(a==='clear'){S.cart={};shop()}
+else if(a==='submit'){if(total()<=S.m.budget&&count())result()}
+else if(a==='back')shop();
+else if(a==='copy')copyText();
+else if(a==='print'){try{window.print()}catch(err){}toast('인쇄 창이 열리지 않으면 Ctrl+P(맥은 ⌘+P)를 눌러 PDF로 저장하세요.')}
+});
+home();
+</script>
+</body>
+</html>
